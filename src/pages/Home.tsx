@@ -10,19 +10,19 @@ const img = (n: string) => `/img/cat/${n}.jpg`;
 const PEDIDO = waLink("¡Hola Lilo Baby! 🤍 Quiero hacer un pedido.");
 const wrap = "max-w-[1440px] mx-auto";
 
+/* Encabezado de sección centrado y simétrico: rayitas a ambos lados, título, texto y la acción debajo */
 const SectionHead = ({ eyebrow, title, text, action }: { eyebrow?: string; title: string; text?: string; action?: React.ReactNode }) => (
-  <div className="flex flex-col md:flex-row md:items-end md:justify-between gap-4 mb-8 md:mb-10">
-    <div className="max-w-[640px]">
-      {eyebrow && (
-        <p className="mb-3 inline-flex items-center gap-2 text-[11px] font-medium uppercase tracking-[0.25em] text-cocoa">
-          <span aria-hidden className="w-6 h-px bg-cocoa/50" />
-          {eyebrow}
-        </p>
-      )}
-      <h2 className="font-serif font-light text-[clamp(2rem,4.5vw,3.25rem)] leading-[1.04]">{title}</h2>
-      {text && <p className="mt-3 text-[16px] leading-[1.5] text-ink-soft">{text}</p>}
-    </div>
-    {action}
+  <div className="mx-auto max-w-[680px] text-center mb-8 md:mb-12">
+    {eyebrow && (
+      <p className="mb-3 inline-flex items-center gap-3 text-[11px] font-medium uppercase tracking-[0.25em] text-cocoa">
+        <span aria-hidden className="w-6 h-px bg-cocoa/50" />
+        {eyebrow}
+        <span aria-hidden className="w-6 h-px bg-cocoa/50" />
+      </p>
+    )}
+    <h2 className="font-serif font-light text-[clamp(2rem,4.5vw,3.25rem)] leading-[1.04]">{title}</h2>
+    {text && <p className="mt-3 text-[16px] leading-[1.5] text-ink-soft">{text}</p>}
+    {action && <div className="mt-5 flex justify-center">{action}</div>}
   </div>
 );
 
@@ -31,30 +31,31 @@ const Hero = () => (
   <section className="relative overflow-hidden bg-gradient-to-b from-sand to-[#f7f3ee]">
     <span aria-hidden className="absolute -left-32 -top-32 w-[420px] h-[420px] rounded-full bg-[#f5dde2] opacity-60 blur-3xl" />
     <span aria-hidden className="absolute right-[30%] -bottom-48 w-[420px] h-[420px] rounded-full bg-[#e2ecdb] opacity-60 blur-3xl" />
-    <div className={`relative ${wrap} grid lg:grid-cols-[1fr_1.15fr] gap-10 lg:gap-10 items-center px-5 md:px-10 lg:px-16 py-10 md:py-16 lg:py-20`}>
+    <div className={`relative ${wrap} grid lg:grid-cols-[1fr_1.1fr] gap-10 lg:gap-14 items-center px-5 md:px-10 lg:px-16 py-10 md:py-14 lg:py-12`}>
       <div className="max-w-[580px] animate-fade-in">
         <p className="inline-flex items-center gap-2 rounded-full bg-white/70 px-3 py-1 text-[12px] font-medium uppercase tracking-[0.2em] text-cocoa ring-1 ring-cocoa/10">
           <Sparkles size={13} aria-hidden /> Nuevo catálogo 2026
         </p>
-        <h1 className="mt-5 font-serif font-light text-[clamp(2.75rem,8.5vw,5.25rem)] leading-[0.92]">
+        <h1 className="hero-titulo mt-5 font-serif font-light text-[clamp(2.75rem,8.5vw,4.6rem)] leading-[0.95]">
           Accesorios personalizados para tu bebé.
         </h1>
-        <p className="mt-6 text-[17px] leading-[1.55] text-ink-soft max-w-[460px]">
+        <p className="hero-texto mt-6 text-[17px] leading-[1.55] text-ink-soft max-w-[460px]">
           Protectores de cuna, sábanas, almohadas con su nombre bordado y más, hechos a mano en nuestro taller con algodón Perú Pima.
         </p>
-        <div className="mt-8 flex flex-col sm:flex-row flex-wrap gap-3">
+        <div className="hero-botones mt-8 flex flex-col sm:flex-row flex-wrap gap-3">
           <Link to="/categoria/protectores-de-cuna" className={btnDark}>Ver protectores de cuna</Link>
           <a href={PEDIDO} target="_blank" rel="noopener" className={btnWhatsApp}>
             <WhatsAppIcon size={18} /> Pedir por WhatsApp
           </a>
         </div>
-        <ul className="mt-8 flex flex-wrap gap-x-6 gap-y-2 text-[13px] text-ink-soft">
+        <ul className="hero-lista mt-8 flex flex-wrap gap-x-6 gap-y-2 text-[13px] text-ink-soft">
           <li className="inline-flex items-center gap-2"><Scissors size={15} className="text-cocoa" aria-hidden /> Hecho a mano</li>
           <li className="inline-flex items-center gap-2"><Truck size={15} className="text-cocoa" aria-hidden /> Envíos a todo el Perú</li>
           <li className="inline-flex items-center gap-2"><HeartHandshake size={15} className="text-cocoa" aria-hidden /> Personalizado a tu medida</li>
         </ul>
       </div>
-      <div className="relative grid grid-cols-[1.1fr_1fr] gap-2 md:gap-3 max-w-[720px] lg:ml-auto w-full">
+      {/* En escritorio el mosaico tiene un alto máximo según la pantalla: el hero completo siempre entra sin hacer scroll */}
+      <div className="relative grid grid-cols-[1.1fr_1fr] lg:grid-rows-2 gap-2 md:gap-3 max-w-[680px] lg:ml-auto w-full lg:h-[clamp(380px,calc(100svh-230px),580px)]">
         <div className="hidden sm:flex absolute z-10 -left-6 bottom-10 items-center gap-3 rounded-2xl bg-white/90 backdrop-blur-md px-4 py-3 shadow-[0_20px_40px_-20px_rgba(53,51,49,0.5)] ring-1 ring-black/[0.05] animate-[float_6s_ease-in-out_infinite]">
           <span className="w-10 h-10 rounded-full bg-[#f5dde2] text-cocoa flex items-center justify-center"><Scissors size={18} aria-hidden /></span>
           <span className="leading-[1.25]">
@@ -67,8 +68,8 @@ const Hero = () => (
         </div>
         {[
           ["/producto/protector-cuna-personalizado", "diseno-op2", "Set de protectores taupe con lazo y blonda en cama casita Montessori", "row-span-2"],
-          ["/producto/almohada-modelo-banderin", "almohada-aitana", "Almohada Aitana bordada con banderín y osito lila", "aspect-[4/5]"],
-          ["/producto/protector-cuna-clasico", "clasico-op1", "Protector clásico gris con lazos celestes", "aspect-[4/5]"],
+          ["/producto/almohada-modelo-banderin", "almohada-aitana", "Almohada Aitana bordada con banderín y osito lila", "aspect-[4/5] lg:aspect-auto"],
+          ["/producto/protector-cuna-clasico", "clasico-op1", "Protector clásico gris con lazos celestes", "aspect-[4/5] lg:aspect-auto"],
         ].map(([to, f, alt, cls], i) => (
           <Link
             key={f}
@@ -98,10 +99,10 @@ const Ventajas = () => {
     [Truck, "Envíos a todo el Perú", "Por courier y Shalom, bien empacado."],
   ] as const;
   return (
-    <section className={`${wrap} px-4 md:px-10 pb-20 md:pb-28`}>
+    <section className={`${wrap} px-5 md:px-10 lg:px-16 pb-20 md:pb-28`}>
       <ul className="grid grid-cols-2 lg:grid-cols-4 gap-3 md:gap-4">
         {items.map(([Icon, t, d]) => (
-          <li key={t} className="group rounded-3xl bg-[#fbf7f2] ring-1 ring-black/[0.04] px-4 sm:px-6 py-6 md:py-7 flex flex-col items-start gap-4 transition-all duration-500 hover:bg-white hover:-translate-y-1 hover:shadow-[0_20px_40px_-24px_rgba(141,94,63,0.5)] reveal">
+          <li key={t} className="group rounded-3xl bg-[#fbf7f2] ring-1 ring-black/[0.04] px-4 sm:px-6 py-6 md:py-8 flex flex-col items-center text-center gap-4 transition-all duration-500 hover:bg-white hover:-translate-y-1 hover:shadow-[0_20px_40px_-24px_rgba(141,94,63,0.5)] reveal">
             <span className="shrink-0 w-12 h-12 rounded-2xl bg-white text-cocoa ring-1 ring-cocoa/10 flex items-center justify-center transition-all duration-300 group-hover:bg-cocoa group-hover:text-white group-hover:scale-110">
               <Icon size={19} strokeWidth={1.6} aria-hidden />
             </span>
@@ -136,7 +137,7 @@ const Marquee = () => (
 
 const BENTO = ["col-span-2 row-span-2", "", "", "", "", "lg:col-span-2", "col-span-2 lg:col-span-2"];
 const Categories = () => (
-  <section className={`${wrap} px-4 md:px-10 py-20 md:py-28`}>
+  <section className={`${wrap} px-5 md:px-10 lg:px-16 py-20 md:py-28`}>
     <SectionHead
       eyebrow="Tienda"
       title="Compra por categoría"
@@ -171,7 +172,7 @@ const BestSellers = () => {
   const c = useCarousel();
   const items = BEST_SELLERS.map(getProduct).filter(Boolean) as Product[];
   return (
-    <section className={`${wrap} px-5 md:px-10 pb-20 md:pb-28`}>
+    <section className={`${wrap} px-5 md:px-10 lg:px-16 pb-20 md:pb-28`}>
       <SectionHead eyebrow="Favoritos" title="Los más pedidos" text="Los favoritos de las familias Lilo Baby." action={<Arrows c={c} />} />
       <div ref={c.ref} onScroll={c.update} className="flex gap-3 md:gap-4 overflow-x-auto no-scrollbar snap-x snap-mandatory -mx-5 px-5 md:mx-0 md:px-0 scroll-px-5 md:scroll-px-0 pb-4">
         {items.map((p) => (
@@ -184,7 +185,7 @@ const BestSellers = () => {
 
 /* Dedicatoria del catálogo (pág. 2) */
 const Story = () => (
-  <section className={`${wrap} px-4 md:px-10 pb-20 md:pb-28`}>
+  <section className={`${wrap} px-5 md:px-10 lg:px-16 pb-20 md:pb-28`}>
     <div className="grid md:grid-cols-2 gap-6 md:gap-12 items-center bg-gradient-to-br from-sand to-[#f5dde2]/60 rounded-[32px] overflow-hidden reveal">
       <img src={IMG.lilito} alt="Bebé con vestido crema" loading="lazy" decoding="async" className="w-full max-h-[760px] object-cover aspect-[4/5] md:aspect-[3/4]" />
       <div className="px-6 pb-10 md:p-12 max-w-[520px]">
@@ -211,7 +212,7 @@ const Personaliza = () => {
     ["almohada-muselina", "Leo y Mía · modelo muselina"],
   ];
   return (
-    <section className={`${wrap} px-4 md:px-10 pb-20 md:pb-28`}>
+    <section className={`${wrap} px-5 md:px-10 lg:px-16 pb-20 md:pb-28`}>
       <SectionHead
         eyebrow="Personalizado"
         title="Su nombre, bordado."
@@ -225,7 +226,7 @@ const Personaliza = () => {
               <RefBadge src={img(f)} />
               <img src={img(f)} alt={`Almohada personalizada ${label}`} loading="lazy" decoding="async" className="max-w-full max-h-full object-contain transition-transform duration-700 group-hover:scale-[1.06]" />
             </div>
-            <p className="mt-2.5 text-[13px] text-ink-soft transition-colors group-hover:text-cocoa">{label}</p>
+            <p className="mt-2.5 text-center text-[13px] text-ink-soft transition-colors group-hover:text-cocoa">{label}</p>
           </Link>
         ))}
       </div>
@@ -240,11 +241,11 @@ const ComoPedir = () => {
     [Truck, "Recíbelo en casa", "Lo confeccionamos a mano y lo enviamos a todo el Perú."],
   ] as const;
   return (
-    <section className={`${wrap} px-5 md:px-10 pb-20 md:pb-28`}>
+    <section className={`${wrap} px-5 md:px-10 lg:px-16 pb-20 md:pb-28`}>
       <SectionHead eyebrow="Cómo pedir" title="Pedir es muy fácil." text="Sin registros ni carritos: armamos tu pedido contigo, paso a paso." />
       <ol className="grid md:grid-cols-3 gap-4">
         {pasos.map(([Icon, t, d], i) => (
-          <li key={t} className="group relative rounded-3xl bg-[#fbf7f2] ring-1 ring-black/[0.04] p-6 md:p-8 transition-all duration-500 hover:-translate-y-1 hover:bg-white hover:shadow-[0_24px_50px_-28px_rgba(141,94,63,0.5)] reveal">
+          <li key={t} className="group relative flex flex-col items-center text-center rounded-3xl bg-[#fbf7f2] ring-1 ring-black/[0.04] p-6 md:p-8 transition-all duration-500 hover:-translate-y-1 hover:bg-white hover:shadow-[0_24px_50px_-28px_rgba(141,94,63,0.5)] reveal">
             <span className="absolute right-6 top-4 font-serif text-[64px] leading-none text-cocoa/10 transition-colors group-hover:text-cocoa/20" aria-hidden>
               {i + 1}
             </span>
@@ -262,7 +263,7 @@ const ComoPedir = () => {
 
 const Colores = () => (
   <section className="bg-sand">
-    <div className={`${wrap} px-5 md:px-16 lg:px-24 py-20 md:py-28 grid md:grid-cols-[1fr_1.4fr] gap-10 items-center`}>
+    <div className={`${wrap} px-5 md:px-10 lg:px-16 py-20 md:py-28 grid md:grid-cols-2 gap-10 lg:gap-16 items-center`}>
       <div className="reveal">
         <h2 className="font-serif font-light text-[32px] md:text-[42px] leading-[1.08]">Colores y estampados.</h2>
         <p className="mt-3 text-[16px] leading-[1.5] text-ink-soft">
@@ -286,7 +287,7 @@ const Conjuntos = () => {
   const items = productsIn("conjuntos").slice(0, 8);
   const c = useCarousel();
   return (
-    <section className={`${wrap} px-5 md:px-10 py-20 md:py-28`}>
+    <section className={`${wrap} px-5 md:px-10 lg:px-16 py-20 md:py-28`}>
       <SectionHead
         eyebrow="Cierre de temporada"
         title="Conjuntos para niños y niñas"
@@ -298,13 +299,15 @@ const Conjuntos = () => {
           <ProductCard key={p.slug} p={p} className="shrink-0 w-[58vw] sm:w-[38vw] md:w-[calc((100%-4rem)/5)] snap-start" />
         ))}
       </div>
-      <Link to="/categoria/conjuntos" className={`${linkUnder} mt-6`}><LinkArrow>Ver los 33 conjuntos</LinkArrow></Link>
+      <div className="mt-8 flex justify-center">
+        <Link to="/categoria/conjuntos" className={linkUnder}><LinkArrow>Ver los 33 conjuntos</LinkArrow></Link>
+      </div>
     </section>
   );
 };
 
 const Trabajos = () => (
-  <section className={`${wrap} px-4 md:px-10 pb-20 md:pb-28`}>
+  <section className={`${wrap} px-5 md:px-10 lg:px-16 pb-20 md:pb-28`}>
     <SectionHead eyebrow="Nuestros clientes" title="Trabajos realizados y envíos." text={`${STORE.shipping}. Cada pedido se empaca con cuidado en nuestro taller.`} />
     <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-3">
       {TRABAJOS.map((src, i) => (

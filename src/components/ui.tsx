@@ -155,8 +155,8 @@ export const ProductCard = ({ p, className = "", priority = false }: { p: Produc
         Ver detalles
       </span>
     </div>
-    <h3 className="mt-3 font-serif font-medium text-[18px] md:text-[19px] leading-[1.15] transition-colors duration-300 group-hover:text-cocoa">{p.name}</h3>
-    <p className="mt-1 text-[14px] text-ink-soft">
+    <h3 className="mt-3 text-center font-serif font-medium text-[18px] md:text-[19px] leading-[1.15] transition-colors duration-300 group-hover:text-cocoa">{p.name}</h3>
+    <p className="mt-1 text-center text-[14px] text-ink-soft">
       {p.sizes.length > 1 && <span>Desde </span>}
       <span className="font-medium text-ink">{soles(minPrice(p))}</span>
     </p>

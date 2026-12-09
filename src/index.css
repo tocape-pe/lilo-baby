@@ -219,3 +219,28 @@
 .faq summary::-webkit-details-marker {
   display: none;
 }
+
+/* Pantallas anchas pero bajas sin escala (1366×768, 1280×720…): el hero se compacta para entrar completo */
+@media (min-width: 1024px) and (max-height: 760px) {
+  .hero-titulo {
+    margin-top: 1rem;
+    font-size: 3.6rem;
+  }
+  .hero-texto {
+    margin-top: 1rem;
+  }
+  .hero-botones,
+  .hero-lista {
+    margin-top: 1.5rem;
+  }
+}
+@media (min-width: 1024px) and (max-height: 680px) {
+  .hero-lista {
+    display: none;
+  }
+}
+@media (min-width: 1024px) and (max-width: 1279px) {
+  .hero-titulo {
+    font-size: 3.6rem;
+  }
+}
