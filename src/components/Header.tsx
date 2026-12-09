@@ -9,7 +9,7 @@ import { lockScroll } from "@/smooth";
 
 const PEDIDO = waLink("¡Hola Lilo Baby! 🤍 Quiero hacer un pedido.");
 const linkPill = (active: boolean) =>
-  `relative inline-flex items-center gap-1 h-10 px-4 rounded-full text-[14px] whitespace-nowrap transition-all duration-300 ${
+  `relative inline-flex items-center gap-1 h-10 px-3 xl:px-4 rounded-full text-[14px] whitespace-nowrap transition-all duration-300 ${
     active ? "bg-ink text-white" : "text-ink/80 hover:text-ink hover:bg-black/[0.05]"
   }`;
 
@@ -17,13 +17,13 @@ export const AnnouncementBar = () => {
   const msgs = ["Hecho a mano en nuestro taller de Lima", "Envíos a todo el Perú por courier y Shalom", "Almohadas con su nombre bordado"];
   return (
     <div className="relative z-50 h-9 bg-ink text-white text-[12px] sm:text-[13px] overflow-hidden">
-      <div className="max-w-[1600px] mx-auto h-full px-4 sm:px-6 flex items-center justify-center lg:justify-between gap-4">
+      <div className="max-w-[1440px] mx-auto h-full px-4 sm:px-5 md:px-10 lg:px-16 grid grid-cols-1 lg:grid-cols-[1fr_minmax(0,520px)_1fr] items-center gap-4">
         <div className="hidden lg:flex items-center gap-4 text-white/70">
           <a href={STORE.instagram} target="_blank" rel="noopener" aria-label="Instagram" className="hover:text-white"><InstagramIcon size={15} /></a>
           <a href={STORE.tiktok} target="_blank" rel="noopener" aria-label="TikTok" className="hover:text-white"><TikTokIcon size={14} /></a>
         </div>
         {/* mensajes rotando */}
-        <div className="relative h-full flex-1 max-w-[520px] text-center overflow-hidden">
+        <div className="relative h-full w-full text-center overflow-hidden">
           {msgs.map((m, i) => (
             <p
               key={m}
@@ -34,7 +34,7 @@ export const AnnouncementBar = () => {
             </p>
           ))}
         </div>
-        <a href={PEDIDO} target="_blank" rel="noopener" className="hidden lg:inline-flex items-center gap-1.5 font-medium text-white/90 hover:text-[#7ee2a8]">
+        <a href={PEDIDO} target="_blank" rel="noopener" className="hidden lg:inline-flex justify-self-end items-center gap-1.5 font-medium text-white/90 hover:text-[#7ee2a8]">
           <WhatsAppIcon size={13} className="text-[#25D366]" /> {STORE.whatsappDisplay}
         </a>
       </div>
@@ -122,18 +122,19 @@ export const Header = () => {
 
   return (
     <>
-      <header className={`sticky top-0 ${open ? "z-50" : "z-40"} transition-[padding] duration-500 ${scrolled ? "lg:pt-3 lg:px-6" : "lg:pt-0 lg:px-0"}`}>
-        <div
-          className={`relative mx-auto transition-all duration-500 ${
-            scrolled
-              ? "lg:max-w-[1240px] lg:rounded-full bg-white/80 backdrop-blur-xl shadow-[0_10px_40px_-18px_rgba(53,51,49,0.45)] ring-1 ring-black/[0.06]"
-              : "max-w-full bg-white border-b border-black/[0.06]"
-          }`}
-        >
-          <div className={`relative flex items-center justify-between gap-4 px-3 sm:px-5 lg:px-6 transition-all duration-500 ${scrolled ? "h-16" : "h-16 lg:h-[76px]"}`}>
+      {/* Barra a todo el ancho (también al hacer scroll); el contenido va centrado y alineado con el de la página */}
+      <header
+        className={`sticky top-0 ${open ? "z-50" : "z-40"} border-b transition-[background-color,box-shadow,border-color] duration-500 ${
+          scrolled
+            ? "bg-white/90 backdrop-blur-xl border-black/[0.06] shadow-[0_10px_30px_-22px_rgba(53,51,49,0.55)]"
+            : "bg-white border-black/[0.06]"
+        }`}
+      >
+        <div className="relative">
+          <div className={`relative max-w-[1440px] mx-auto grid grid-cols-[1fr_auto_1fr] items-center gap-4 px-3 sm:px-5 md:px-10 lg:px-16 transition-[height] duration-500 ${scrolled ? "h-16" : "h-16 lg:h-[76px]"}`}>
             {/* móvil: botón de menú */}
             <button
-              className="lg:hidden w-11 h-11 rounded-full flex items-center justify-center hover:bg-black/[0.05] active:scale-95"
+              className="lg:hidden col-start-1 row-start-1 justify-self-start w-11 h-11 rounded-full flex items-center justify-center hover:bg-black/[0.05] active:scale-95"
               onClick={() => setOpen(true)}
               aria-label="Abrir menú"
               aria-expanded={open}
@@ -142,11 +143,11 @@ export const Header = () => {
               <Menu size={22} strokeWidth={1.5} />
             </button>
 
-            <Link to="/" aria-label="Lilo Baby, inicio" className="absolute left-1/2 -translate-x-1/2 lg:static lg:translate-x-0 shrink-0 hover:opacity-80">
+            <Link to="/" aria-label="Lilo Baby, inicio" className="col-start-2 lg:col-start-1 row-start-1 justify-self-center lg:justify-self-start shrink-0 hover:opacity-80">
               <img src="/logo-lilo.png" alt="Lilo Baby & Kids" width={74} height={48} className={`w-auto transition-all duration-500 ${scrolled ? "h-10" : "h-11 lg:h-12"}`} />
             </Link>
 
-            <nav aria-label="Principal" className="hidden lg:flex items-center gap-1">
+            <nav aria-label="Principal" className="hidden lg:flex col-start-2 row-start-1 justify-self-center items-center gap-0.5 xl:gap-1">
               <NavLink to="/" end className={({ isActive }) => linkPill(isActive)}>Inicio</NavLink>
               <div onMouseEnter={abrirMega} onMouseLeave={cerrarMega}>
                 <button
@@ -165,7 +166,7 @@ export const Header = () => {
               <NavLink to="/guia-de-medidas" className={({ isActive }) => linkPill(isActive)}>Guía de medidas</NavLink>
             </nav>
 
-            <div className="flex items-center gap-1">
+            <div className="col-start-3 row-start-1 justify-self-end flex items-center gap-1">
               <a href={STORE.instagram} target="_blank" rel="noopener" aria-label="Instagram" className="hidden xl:flex w-10 h-10 rounded-full items-center justify-center text-ink/70 hover:text-ink hover:bg-black/[0.05]">
                 <InstagramIcon size={18} />
               </a>
@@ -177,7 +178,7 @@ export const Header = () => {
                 target="_blank"
                 rel="noopener"
                 aria-label="Pedir ahora por WhatsApp"
-                className="group inline-flex items-center justify-center gap-2 h-11 w-11 lg:w-auto lg:px-5 lg:ml-2 rounded-full lg:bg-wa lg:text-white text-[#25D366] text-[14px] font-medium lg:shadow-[0_8px_20px_-10px_rgba(21,128,61,0.8)] hover:lg:bg-wa-dark hover:-translate-y-0.5"
+                className="group inline-flex items-center justify-center gap-2 h-11 w-11 whitespace-nowrap lg:w-auto lg:px-5 lg:ml-2 rounded-full lg:bg-wa lg:text-white text-[#25D366] text-[14px] font-medium lg:shadow-[0_8px_20px_-10px_rgba(21,128,61,0.8)] hover:lg:bg-wa-dark hover:-translate-y-0.5"
               >
                 <WhatsAppIcon size={20} className="lg:w-[17px] lg:h-[17px]" />
                 <span className="hidden lg:inline">Pedir ahora</span>
